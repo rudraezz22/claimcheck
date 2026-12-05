@@ -1,0 +1,7 @@
+node_modules/
+claimcheck.db
+claimcheck.db-shm
+claimcheck.db-wal
+*.log
+.env
+.DS_Store
