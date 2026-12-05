@@ -1,3 +1,5 @@
+import { demoRequest, isStaticDemo } from './demo.js';
+
 // Thin fetch wrapper. Every failure becomes an ApiError with the server's
 // human message and, when validation failed, the per-field messages.
 export class ApiError extends Error {
@@ -10,6 +12,15 @@ export class ApiError extends Error {
 }
 
 async function request(method, path, body) {
+  // GitHub Pages is static: fall back to the browser-only demo store.
+  if (isStaticDemo()) {
+    try {
+      return await demoRequest(method, path, body);
+    } catch (error) {
+      throw new ApiError(error.message || 'Something went wrong. Try again.', error.status || 400, error.fields);
+    }
+  }
+
   let response;
   try {
     response = await fetch(path, {

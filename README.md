@@ -31,6 +31,10 @@ npm test
 
 ---
 
+## Live demo on GitHub Pages
+
+The static build at **https://rudraezz22.github.io/claimcheck/** runs the full interface against a browser-only store (`public/js/demo.js`). GitHub Pages cannot run Node or SQLite, so that build keeps its data in `localStorage` and is per-browser. The real multi-user app is the Express server described above; `render.yaml` deploys it in one click.
+
 ## The 90-second demo (blue bottle)
 
 1. Open **Board**. Read the counters: 9 open tickets, 1 returned.
